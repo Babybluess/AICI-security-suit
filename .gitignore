@@ -51,3 +51,8 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# --- Benchmark outputs (uploaded as CI artifacts, never committed) ---
+/benchmark/results/
+/benchmark/realworld/.cache/
+/benchmark/realworld/results/
