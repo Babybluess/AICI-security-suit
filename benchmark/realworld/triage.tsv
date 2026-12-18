@@ -1,0 +1,11 @@
+# Manual triage of every finding on the real-world corpus (see README.md).
+# Columns (tab-separated): program	file	line	rule	verdict	reviewer	reason
+# verdict: fp | tp | accepted. A tp is reported privately to the project first.
+drift	programs/drift/src/instructions/admin.rs	5369	SOL-CPI-004	fp	claude-unconfirmed	handler compares the key with the hard-coded DEX program id (admin.rs initialize_*_fulfillment_config) before use
+drift	programs/drift/src/instructions/admin.rs	5441	SOL-CPI-004	fp	claude-unconfirmed	handler compares the key with the hard-coded DEX program id (admin.rs initialize_*_fulfillment_config) before use
+drift	programs/drift/src/instructions/admin.rs	5967	SOL-CPI-004	fp	claude-unconfirmed	handler compares the key with the hard-coded DEX program id (admin.rs initialize_*_fulfillment_config) before use
+helium	programs/helium-entity-manager/src/instructions/issue_not_emitted_entity_v0.rs	92	SOL-SYS-012	fp	claude-unconfirmed	never read by this program; only forwarded to the Metaplex CPI, which checks the sysvar address
+jito-stakenet	programs/steward/src/instructions/spl_passthrough.rs	68	SOL-SYS-012	fp	claude-unconfirmed	never read by this program; forwarded to spl-stake-pool / stake program, which check sysvar addresses
+jito-stakenet	programs/steward/src/instructions/spl_passthrough.rs	71	SOL-SYS-012	fp	claude-unconfirmed	never read by this program; forwarded to spl-stake-pool / stake program, which check sysvar addresses
+jito-stakenet	programs/validator-history/src/instructions/set_new_priority_fee_distribution_program.rs	15	SOL-CPI-004	fp	claude-unconfirmed	admin-gated setter that stores the id in config; no CPI is made to this account in the instruction
+jito-stakenet	programs/validator-history/src/instructions/set_new_tip_distribution_program.rs	16	SOL-CPI-004	fp	claude-unconfirmed	admin-gated setter that stores the id in config; no CPI is made to this account in the instruction

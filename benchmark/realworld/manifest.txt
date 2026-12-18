@@ -1,0 +1,37 @@
+# Real-world clean corpus: audited or widely used Solana programs, pinned by
+# commit. Nothing here is copied into this repository: run.sh fetches each
+# program into benchmark/realworld/.cache/ (git-ignored) and only parses it.
+#
+# Rules for this file (see docs/phase-1-dataset-and-benchmark/03-clean-corpus-and-fp-baseline.md):
+# - Pin a full 40-character commit, never a branch or tag.
+# - Only programs under a permissive license (Apache-2.0, MIT). Re-check the
+#   license when you move a pin: some projects relicense (e.g. Orca, Feb 2025).
+# - Moving a pin invalidates the triage entries of that program (line numbers
+#   change): re-triage in the same PR.
+#
+# Columns (whitespace-separated):
+# name  repository (github owner/repo)  commit  path-in-repo  license  framework
+anchor-tutorial        solana-foundation/anchor                 bcc23b3d53cddae86db1a5aebe1d4ff758199cfc  examples/tutorial              Apache-2.0  anchor
+spl-token              solana-program/token                     a33cf713bb4372a7fdfd530deb43d72db6c5b939  program                        Apache-2.0  native
+p-token                solana-program/token                     a33cf713bb4372a7fdfd530deb43d72db6c5b939  pinocchio                      Apache-2.0  pinocchio
+spl-token-2022         solana-program/token-2022                23050008d15d60009e59f751df398b20ee801fa8  program                        Apache-2.0  native
+spl-ata                solana-program/associated-token-account  efac70a21530802adc55b61259469d8c309b5d09  program                        Apache-2.0  native
+spl-memo               solana-program/memo                      f6519e42edd155e48f40d8b6a5f735d41f4c747f  program                        Apache-2.0  native
+stake                  solana-program/stake                     f5cd29be06c9ccc12da0e23597cbe266995b172d  program                        Apache-2.0  native
+address-lookup-table   solana-program/address-lookup-table      1c32061d2dad4bbfe0cc24d420ecc93e2a9d48d2  program                        Apache-2.0  native
+spl-single-pool        solana-program/single-pool               80427a4f2d5bb4bbcba5cd1a5c261e619e7223aa  program                        Apache-2.0  native
+spl-governance         Mythic-Project/solana-program-library    5afaf6f5c85700277a54584d85ef737fda0a8903  governance/program             Apache-2.0  native
+wormhole-bridge        wormhole-foundation/wormhole             6c77a63b2cbc16b645f5a4398df3299392755b1f  solana/bridge/program          Apache-2.0  native
+solend-token-lending   solendprotocol/solana-program-library    d04ce00bbf4356c4fd32b3be38eb9760b696bb3e  token-lending/program          Apache-2.0  native
+phoenix                Ellipsis-Labs/phoenix-v1                 6ae54af5f07f4d0ae8430b08cbe81d10432cd34c  src                            MIT         native
+jito-restaking         jito-foundation/restaking                3ca67182bc6294edf996dc13508555a80bc1fbe1  restaking_program              Apache-2.0  native
+jito-vault             jito-foundation/restaking                3ca67182bc6294edf996dc13508555a80bc1fbe1  vault_program                  Apache-2.0  native
+drift                  velocity-exchange/protocol-v2            13e8e9b8d614f3b62e3a65a8c372c819e6529aeb  programs/drift                 Apache-2.0  anchor
+raydium-cp-swap        raydium-io/raydium-cp-swap               3d69122790e97cd6aff24e8ba95940793773f58c  programs/cp-swap               Apache-2.0  anchor
+raydium-clmm           raydium-io/raydium-clmm                  6d7a0f82d2f293c553c69aaf943377367c6c4cc6  programs/amm                   Apache-2.0  anchor
+helium                 helium/helium-program-library            abf491d032c769bc94779b41d17cd9923527c479  programs                       Apache-2.0  anchor
+pyth-receiver          pyth-network/pyth-crosschain             75aa0e3f04511bdea5b77aacb4d76d03a10d4c21  target_chains/solana/programs  Apache-2.0  anchor
+marginfi               0dotxyz/marginfi-v2                      ab1b0db381f66011db8e984b2a3774787d590517  programs/marginfi              Apache-2.0  anchor
+serum-multisig         coral-xyz/multisig                       435d6eb15f10c9e99d81323890bc042cfcaa402f  programs/multisig              Apache-2.0  anchor
+jito-stakenet          jito-foundation/stakenet                 cad5228658cd5530a6039c5b3534175613ecb7a8  programs                       Apache-2.0  anchor
+program-examples       solana-foundation/program-examples       2226d1a814693f5306a2e62ba6de01e04ec36542  basics                         MIT         anchor
