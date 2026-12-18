@@ -1,0 +1,69 @@
+name: "Ballast Solana security scan"
+description: "Scan Solana programs for security issues and report them in GitHub code scanning (roadmap step 3)"
+branding:
+  icon: shield
+  color: orange
+inputs:
+  path:
+    description: "Directory with the Solana program(s) to scan"
+    default: "programs"
+  fail-on:
+    description: "Fail the job on findings at or above this severity: low, medium, high, critical, or none"
+    default: "high"
+  upload-sarif:
+    description: "Upload results to GitHub code scanning (needs security-events: write)"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache ballast build
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/bin/ballast
+          ~/.cargo/registry
+        key: ballast-${{ runner.os }}-${{ hashFiles(format('{0}/../Cargo.lock', github.action_path)) }}
+
+    - name: Install ballast
+      shell: bash
+      run: |
+        if ! command -v ballast >/dev/null; then
+          cargo install --locked --path "${GITHUB_ACTION_PATH}/../crates/ballast-cli"
+        fi
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set +e
+        ballast scan "$SCAN_PATH" --format text
+        ballast scan "$SCAN_PATH" --format sarif --output ballast.sarif
+        if [ "$FAIL_ON" != "none" ]; then
+          ballast scan "$SCAN_PATH" --format json --fail-on "$FAIL_ON" > /dev/null
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+        else
+          echo "exit=0" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ballast.sarif
+        category: ballast
+
+    - name: Enforce threshold
+      shell: bash
+      run: |
+        if [ "${{ steps.scan.outputs.exit }}" = "1" ]; then
+          echo "::error::Ballast found issues at or above '${{ inputs.fail-on }}'"
+          exit 1
+        elif [ "${{ steps.scan.outputs.exit }}" != "0" ]; then
+          echo "::error::Ballast failed to run"
+          exit 1
+        fi

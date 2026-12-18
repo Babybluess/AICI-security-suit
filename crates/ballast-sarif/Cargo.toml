@@ -1,0 +1,11 @@
+[package]
+name = "ballast-sarif"
+description = "SARIF 2.1.0 output for Ballast findings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ballast-core = { workspace = true }
+serde_json = { workspace = true }
