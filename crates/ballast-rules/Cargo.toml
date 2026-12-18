@@ -1,0 +1,13 @@
+[package]
+name = "ballast-rules"
+description = "Solana security rules that run on the Ballast IR"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ballast-core = { workspace = true }
+
+[dev-dependencies]
+ballast-parser = { workspace = true }

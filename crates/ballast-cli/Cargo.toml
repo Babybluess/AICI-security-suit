@@ -1,0 +1,21 @@
+[package]
+name = "ballast-cli"
+description = "Command-line interface for the Ballast Solana security analyzer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ballast"
+path = "src/main.rs"
+
+[dependencies]
+ballast-core = { workspace = true }
+ballast-parser = { workspace = true }
+ballast-rules = { workspace = true }
+ballast-sarif = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+walkdir = { workspace = true }

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+repository = "https://github.com/Babybluess/AICI-security-suit"
+
+[workspace.dependencies]
+ballast-core = { path = "crates/ballast-core" }
+ballast-parser = { path = "crates/ballast-parser" }
+ballast-rules = { path = "crates/ballast-rules" }
+ballast-sarif = { path = "crates/ballast-sarif" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+syn = { version = "2", features = ["full", "visit", "extra-traits"] }
+walkdir = "2"

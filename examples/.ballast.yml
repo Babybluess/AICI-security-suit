@@ -1,0 +1,16 @@
+# Target config format. NOT read yet: the CLI starts reading it in roadmap step 3
+# (ignore rules) and the GitHub App in step 6 (merge gate, AI budget).
+programs:
+  - path: programs/vault
+    framework: anchor
+gate:
+  block_merge_on: [critical, high]
+  require_poc_for_block: true      # step 5
+ai:
+  triage: true                     # step 4
+  deep_review: changed_instructions
+  max_cost_usd_per_pr: 2.0
+ignore:
+  - rule: SOL-INIT-007
+    path: programs/vault/src/instructions/open.rs
+    reason: "handler checks position.initialized before writing"

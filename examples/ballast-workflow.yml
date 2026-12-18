@@ -1,0 +1,15 @@
+# Copy to .github/workflows/ballast.yml in a Solana program repository.
+name: ballast
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Babybluess/AICI-security-suit/action@main
+        with:
+          path: programs
+          fail-on: high

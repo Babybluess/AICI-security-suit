@@ -1,0 +1,53 @@
+# --- Local-only docs & media ---
+/docs
+/ROADMAP.md
+/demo-video
+
+# --- Rust ---
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# --- Node / pnpm / TypeScript ---
+**/node_modules
+**/dist/
+*.tsbuildinfo
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Secrets & env (ai-auditor uses the Anthropic API key) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Demo / scan outputs ---
+/demo-tmp/
+*.bak
+*.sarif
+ballast-report.*
+
+# --- Logs & coverage ---
+*.log
+logs/
+coverage/
+*.lcov
+
+# --- OS ---
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDE ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

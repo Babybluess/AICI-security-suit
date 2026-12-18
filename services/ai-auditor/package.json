@@ -1,0 +1,22 @@
+{
+  "name": "@ballast/ai-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Roadmap step 4: AI triage for Ballast findings using the Claude API",
+  "bin": { "ballast-ai": "dist/index.js" },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "triage": "tsx src/index.ts triage"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
