@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Agreed benchmark thresholds, checked on every folder except known-gaps/.
+  # Raise them when the score improves; lowering one needs a reason in the PR.
+  BENCH_MIN_PRECISION: "0.85"
+  BENCH_MIN_RECALL: "0.80"
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Third-party actions are pinned to a full commit SHA.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Benchmark
+        id: bench
+        run: |
+          result="benchmark/results/$(date -u +%Y-%m-%d)-${GITHUB_SHA::12}.json"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          cargo run --locked --quiet -p ballast-cli -- bench -v
+          cargo run --locked --quiet -p ballast-cli -- bench \
+            --min-precision "$BENCH_MIN_PRECISION" \
+            --min-recall "$BENCH_MIN_RECALL" \
+            --format json --output "$result"
+
+      # Uploaded even when the gate fails, so a regression can be inspected.
+      - name: Upload benchmark result
+        if: ${{ always() && steps.bench.outputs.result != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-${{ github.sha }}
+          path: ${{ steps.bench.outputs.result }}
+          if-no-files-found: error
+          retention-days: 90

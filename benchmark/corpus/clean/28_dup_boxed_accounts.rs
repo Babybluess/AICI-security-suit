@@ -1,0 +1,21 @@
+// Clean counterpart of vulnerable/28_dup_boxed_accounts.rs: same shape, bug fixed.
+use anchor_lang::prelude::*;
+
+pub fn rebalance(ctx: Context<Rebalance>, amount: u64) -> Result<()> {
+    let source = ctx.accounts.source_vault.balance;
+    let dest = ctx.accounts.dest_vault.balance;
+    ctx.accounts.source_vault.balance = source - amount;
+    ctx.accounts.dest_vault.balance = dest + amount;
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct Rebalance<'info> {
+    pub admin: Signer<'info>,
+    #[account(mut, has_one = admin)]
+    pub config: Account<'info, Config>,
+    #[account(mut)]
+    pub source_vault: Box<Account<'info, Vault>>,
+    #[account(mut, constraint = dest_vault.key() != source_vault.key() @ ErrorCode::SameVault)]
+    pub dest_vault: Box<Account<'info, Vault>>,
+}

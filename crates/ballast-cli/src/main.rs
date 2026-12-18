@@ -4,6 +4,7 @@ mod bench;
 
 use anyhow::{bail, Context, Result};
 use ballast_core::{Finding, Severity};
+use bench::BenchFormat;
 use clap::{Parser, Subcommand, ValueEnum};
 use std::io::Write;
 use std::path::PathBuf;
@@ -46,13 +47,18 @@ enum Cmd {
     Bench {
         #[arg(default_value = "benchmark/corpus")]
         corpus: PathBuf,
-        /// Fail if overall precision is below this (0–1).
-        #[arg(long)]
+        #[arg(long, value_enum, default_value_t = BenchFormat::Text)]
+        format: BenchFormat,
+        /// Write the report to this file instead of stdout.
+        #[arg(long, short)]
+        output: Option<PathBuf>,
+        /// Fail if precision outside known-gaps/ is below this (0–1).
+        #[arg(long, value_parser = bench::parse_ratio)]
         min_precision: Option<f64>,
-        /// Fail if overall recall is below this (0–1).
-        #[arg(long)]
+        /// Fail if recall outside known-gaps/ is below this (0–1).
+        #[arg(long, value_parser = bench::parse_ratio)]
         min_recall: Option<f64>,
-        /// Also print every mismatch.
+        /// Text format: also print every mismatch.
         #[arg(long, short)]
         verbose: bool,
     },
@@ -93,10 +99,21 @@ fn run() -> Result<ExitCode> {
         }
         Cmd::Bench {
             corpus,
+            format,
+            output,
             min_precision,
             min_recall,
             verbose,
-        } => bench::run(&corpus, min_precision, min_recall, verbose),
+        } => bench::run(&bench::Options {
+            corpus,
+            format,
+            output,
+            gate: bench::Gate {
+                min_precision,
+                min_recall,
+            },
+            verbose,
+        }),
     }
 }
 
